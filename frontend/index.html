@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智航跨境 ERP</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261226e" />
+</head>
+<body>
+  <!-- Full-Screen Login & Registration Gate -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-container">
+      <!-- Left: Login / Register Card -->
+      <section class="auth-form-card">
+        <div class="auth-brand">
+          <div class="brand-mark">EA</div>
+          <div>
+            <div class="auth-brand-title">智航跨境 ERP</div>
+            <div class="auth-brand-sub">跨境电商智能经营与供应链协作平台</div>
+          </div>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="auth-tab-login" data-mode="login">账号登录</button>
+          <button type="button" class="auth-tab" id="auth-tab-register" data-mode="register">新用户注册</button>
+        </div>
+
+        <div id="auth-error" class="callout callout-danger hidden" style="margin-bottom:14px;"></div>
+
+        <!-- Login Form -->
+        <form id="form-login" class="auth-form">
+          <div class="field">
+            <label for="login-username">用户名</label>
+            <input type="text" id="login-username" autocomplete="username" placeholder="请输入用户名，如 admin 或 planner" required />
+          </div>
+          <div class="field">
+            <label for="login-password">密码</label>
+            <input type="password" id="login-password" autocomplete="current-password" placeholder="请输入登录密码" required />
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit-btn" id="btn-login-submit">登录进入工作台</button>
+          <div class="auth-hint">
+            未注册的团队成员可点击上方「新用户注册」自助开通账号；如需业务审批或操作权限，请使用管理员账号在「系统设置」中分配。
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" class="auth-form hidden">
+          <div class="field">
+            <label for="reg-username">用户名（3–32 位字母/数字/下划线）</label>
+            <input type="text" id="reg-username" autocomplete="username" placeholder="例如 zhangsan" required />
+          </div>
+          <div class="field">
+            <label for="reg-display-name">姓名 / 昵称</label>
+            <input type="text" id="reg-display-name" placeholder="例如 张三" required />
+          </div>
+          <div class="field">
+            <label for="reg-password">登录密码（至少 6 位）</label>
+            <input type="password" id="reg-password" autocomplete="new-password" placeholder="请设置密码" required />
+          </div>
+          <div class="field">
+            <label for="reg-password2">确认密码</label>
+            <input type="password" id="reg-password2" autocomplete="new-password" placeholder="请再次输入密码" required />
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit-btn" id="btn-reg-submit">注册并立即登录</button>
+          <div class="auth-hint">
+            新注册账号默认授予「查看者」只读权限。管理员登录「系统设置 → 账号与权限管理」后，可随时为其升级岗位角色或叠加细粒度权限。
+          </div>
+        </form>
+      </section>
+
+      <!-- Right: Demo Role Accounts Reference Panel -->
+      <aside class="auth-demo-card">
+        <div class="auth-demo-header">
+          <div>
+            <div class="auth-demo-title">演示角色账号清单</div>
+            <div class="auth-demo-sub">点击任意账号右侧「填入」可快速体验不同岗位权限与多级审批流程</div>
+          </div>
+          <span class="badge badge-info">共 11 个岗位</span>
+        </div>
+        <div id="auth-demo-list" class="demo-acc-grid">
+          <div class="loading-box" style="padding:24px;">正在加载角色账号列表……</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Authenticated ERP Workspace -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">EA</div>
+        <div>
+          <div class="brand-title">智航跨境 ERP</div>
+          <div class="brand-sub">智能经营工作台</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon">◎</span>
+          <span>经营总览</span>
+        </button>
+
+        <div class="nav-group-label">业务中心</div>
+        <button class="nav-item" data-view="research">
+          <span class="nav-icon">⌕</span>
+          <span>选品调研</span>
+        </button>
+        <button class="nav-item" data-view="supply_chain">
+          <span class="nav-icon">⇄</span>
+          <span>供应链计划</span>
+        </button>
+        <button class="nav-item" data-view="profit">
+          <span class="nav-icon">¥</span>
+          <span>利润与对账</span>
+        </button>
+        <button class="nav-item" data-view="ads">
+          <span class="nav-icon">↗</span>
+          <span>广告与经营</span>
+        </button>
+        <button class="nav-item" data-view="service">
+          <span class="nav-icon">✓</span>
+          <span>客服与合规</span>
+        </button>
+
+        <div class="nav-group-label">系统</div>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙</span>
+          <span>系统设置</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-title" class="page-title">经营总览</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="status-pill" id="pill-erp">
+            <span class="dot dot-emerald" id="dot-erp"></span>
+            <span id="top-erp-mode">数据已同步</span>
+          </div>
+          <div class="status-pill" id="pill-llm">
+            <span class="dot dot-emerald" id="dot-llm"></span>
+            <span id="top-llm">AI 助手在线</span>
+          </div>
+          <div class="status-pill" id="pill-autonomy">
+            <span class="dot dot-blue"></span>
+            <span>审批模式：<strong id="top-autonomy">半自动审批</strong></span>
+          </div>
+          <div class="status-pill user-pill" id="pill-user">
+            <span class="dot dot-blue" id="dot-identity"></span>
+            <strong id="top-user-name">-</strong>
+            <span class="badge badge-info" id="top-user-role">-</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btn-logout">退出登录</button>
+        </div>
+      </header>
+
+      <main class="content-area" id="app-content">
+        <div class="loading-box">正在加载数据……</div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="/static/js/api.js?v=20261226e"></script>
+  <script src="/static/js/charts.js?v=20261226e"></script>
+  <script src="/static/js/views_overview.js?v=20261226e"></script>
+  <script src="/static/js/views_research.js?v=20261226e"></script>
+  <script src="/static/js/supply_chain/shared.js?v=20261226e"></script>
+  <script src="/static/js/supply_chain/tab_replenishment.js?v=20261226e"></script>
+  <script src="/static/js/supply_chain/tab_procurement.js?v=20261226e"></script>
+  <script src="/static/js/supply_chain/tab_execution.js?v=20261226e"></script>
+  <script src="/static/js/supply_chain/tab_arrivals.js?v=20261226e"></script>
+  <script src="/static/js/supply_chain/tab_workflow.js?v=20261226e"></script>
+  <script src="/static/js/supply_chain/tab_control_plane.js?v=20261226e"></script>
+  <script src="/static/js/views_supply_chain.js?v=20261226e"></script>
+  <script src="/static/js/views_profit.js?v=20261226e"></script>
+  <script src="/static/js/views_ads.js?v=20261226e"></script>
+  <script src="/static/js/views_service.js?v=20261226e"></script>
+  <script src="/static/js/views_settings.js?v=20261226e"></script>
+  <script src="/static/js/main.js?v=20261226e"></script>
+</body>
+</html>
